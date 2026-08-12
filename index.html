@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Land-to-Home — AI-Powered 2D House Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== SIDEBAR NAV ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" width="30" height="30"><path d="M4 20 L20 6 L36 20 M9 17 V34 H31 V17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><line x1="17" y1="34" x2="17" y2="24" stroke="currentColor" stroke-width="2.2"/><line x1="23" y1="34" x2="23" y2="24" stroke="currentColor" stroke-width="2.2"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Land&nbsp;→&nbsp;Home</span>
+        <span class="brand-sub">plot to floor plan</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <div class="nav-group-label">Plan</div>
+      <button class="nav-btn active" data-view="dashboard"><span class="nav-num">01</span>Dashboard</button>
+      <button class="nav-btn" data-view="land"><span class="nav-num">02</span>Land Calculator</button>
+      <button class="nav-btn" data-view="rooms"><span class="nav-num">03</span>Room Planner</button>
+
+      <div class="nav-group-label">Design Library</div>
+      <button class="nav-btn" data-view="library" data-room="living-room"><span class="nav-num">04</span>Living Room</button>
+      <button class="nav-btn" data-view="library" data-room="bedroom"><span class="nav-num">05</span>Bedroom</button>
+      <button class="nav-btn" data-view="library" data-room="bathroom"><span class="nav-num">06</span>Bathroom</button>
+      <button class="nav-btn" data-view="library" data-room="dining-room"><span class="nav-num">07</span>Dining Room</button>
+      <button class="nav-btn" data-view="library" data-room="kitchen"><span class="nav-num">08</span>Kitchen</button>
+      <button class="nav-btn" data-view="library" data-room="drawing-room"><span class="nav-num">09</span>Drawing Room</button>
+      <button class="nav-btn" data-view="libraryAll"><span class="nav-num">10</span>All Categories</button>
+
+      <div class="nav-group-label">Build</div>
+      <button class="nav-btn" data-view="customizer"><span class="nav-num">11</span>Custom Designer</button>
+      <button class="nav-btn" data-view="floorplan"><span class="nav-num">12</span>Complete Floor Plan</button>
+      <button class="nav-btn" data-view="saved"><span class="nav-num">13</span>Saved Designs</button>
+      <button class="nav-btn" data-view="export"><span class="nav-num">14</span>Export</button>
+
+      <div class="nav-group-label">System</div>
+      <button class="nav-btn" data-view="assistant"><span class="nav-num">15</span>AI Assistant</button>
+      <button class="nav-btn" data-view="settings"><span class="nav-num">16</span>Settings</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="notice-chip">Preliminary conceptual tool — not a substitute for a licensed architect / local approval.</div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main">
+
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1 id="viewTitle">Dashboard</h1>
+        <p id="viewSubtitle">Your project at a glance</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="unit-pill">
+          <span>Unit</span>
+          <select id="unitSelect">
+            <option value="ft">Feet</option>
+            <option value="m">Meter</option>
+          </select>
+        </div>
+        <button class="btn btn-ghost" id="btnNewProject">+ New Project</button>
+      </div>
+    </header>
+
+    <div class="view-wrap" id="viewWrap">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view active" id="view-dashboard">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-label">Land Area</span>
+            <span class="stat-value" id="statLandArea">—</span>
+            <span class="stat-foot" id="statLandDims">Enter land size to begin</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Recommended Floors</span>
+            <span class="stat-value" id="statFloors">—</span>
+            <span class="stat-foot">Preliminary suggestion</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Rooms Planned</span>
+            <span class="stat-value" id="statRooms">0</span>
+            <span class="stat-foot">Across all floors</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Designs Selected</span>
+            <span class="stat-value" id="statDesigns">0</span>
+            <span class="stat-foot">From the 2D library</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Saved Projects</span>
+            <span class="stat-value" id="statSaved">0</span>
+            <span class="stat-foot">Stored on this device</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Get started</h3>
+          </div>
+          <div class="quick-actions">
+            <button class="quick-card" data-goto="land">
+              <span class="quick-num">01</span>
+              <strong>Enter Land Size</strong>
+              <p>Length, width, floors &amp; requirements</p>
+            </button>
+            <button class="quick-card" data-goto="rooms">
+              <span class="quick-num">02</span>
+              <strong>Review Room Plan</strong>
+              <p>Smart room count &amp; dimensions</p>
+            </button>
+            <button class="quick-card" data-goto="libraryAll">
+              <span class="quick-num">03</span>
+              <strong>Browse 2D Designs</strong>
+              <p>10 visual layouts per room</p>
+            </button>
+            <button class="quick-card" data-goto="floorplan">
+              <span class="quick-num">04</span>
+              <strong>Build Floor Plan</strong>
+              <p>Combine rooms into full plan</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel" id="dashboardPlanPanel" style="display:none;">
+          <div class="panel-head"><h3>Recommendation summary</h3></div>
+          <div id="dashboardSummary"></div>
+        </div>
+      </section>
+
+      <!-- ============ LAND CALCULATOR ============ -->
+      <section class="view" id="view-land">
+        <div class="split">
+          <div class="panel">
+            <div class="panel-head"><h3>Land information</h3></div>
+            <form id="landForm" class="form-grid">
+              <label>Land Length (<span class="unitLabel">ft</span>)
+                <input type="number" id="landLength" min="1" step="0.1" value="40" required />
+              </label>
+              <label>Land Width (<span class="unitLabel">ft</span>)
+                <input type="number" id="landWidth" min="1" step="0.1" value="60" required />
+              </label>
+              <label>Road-facing side
+                <select id="roadSide">
+                  <option>North</option><option>South</option><option>East</option><option>West</option>
+                </select>
+              </label>
+              <label>Number of Floors (preference)
+                <select id="floorsPref">
+                  <option value="auto" selected>Let system recommend</option>
+                  <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option>
+                </select>
+              </label>
+              <label>Family Size
+                <input type="number" id="familySize" min="1" value="4" />
+              </label>
+              <label>Bedrooms Required
+                <input type="number" id="reqBedrooms" min="0" value="3" />
+              </label>
+              <label>Bathrooms Required
+                <input type="number" id="reqBathrooms" min="0" value="2" />
+              </label>
+              <label class="check"><input type="checkbox" id="reqLiving" checked/> Living Room</label>
+              <label class="check"><input type="checkbox" id="reqDining" checked/> Dining Room</label>
+              <label class="check"><input type="checkbox" id="reqKitchen" checked/> Kitchen</label>
+              <label class="check"><input type="checkbox" id="reqBalcony" checked/> Balcony</label>
+              <label class="check"><input type="checkbox" id="reqParking" checked/> Parking</label>
+              <label class="check"><input type="checkbox" id="reqStair" checked/> Staircase</label>
+              <label class="full">Other preference notes
+                <input type="text" id="reqOther" placeholder="e.g. prayer room, home office..." />
+              </label>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head"><h3>Land analysis</h3><span class="badge-live">updates live</span></div>
+            <div class="analysis-grid" id="analysisGrid"></div>
+            <div class="land-visual">
+              <div id="landSvgWrap"></div>
+            </div>
+            <div class="notice-box">
+              <strong>Preliminary Design Recommendation.</strong> Final construction approval must be verified by a qualified architect / engineer and local authority.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ROOM PLANNER ============ -->
+      <section class="view" id="view-rooms">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Recommended room plan</h3>
+            <span class="badge-live" id="roomPlanBadge"></span>
+          </div>
+          <p class="hint">Minimum configured room size is <strong id="minRoomSizeHint"></strong>. No room below this is generated automatically — actual minimums always depend on local building codes.</p>
+          <div id="floorsTabs" class="floor-tabs"></div>
+          <div id="roomPlanBody"></div>
+        </div>
+      </section>
+
+      <!-- ============ DESIGN LIBRARY (single room) ============ -->
+      <section class="view" id="view-library">
+        <div class="library-toolbar">
+          <h2 id="libraryRoomTitle">Living Room</h2>
+          <div class="toolbar-controls">
+            <input type="search" id="librarySearch" placeholder="Search designs…" />
+            <select id="styleFilter">
+              <option value="">All Styles</option>
+            </select>
+            <select id="sizeFilter">
+              <option value="">All Sizes</option>
+              <option value="compact">Compact</option>
+              <option value="standard">Standard</option>
+              <option value="spacious">Spacious</option>
+            </select>
+          </div>
+        </div>
+        <div class="compare-bar" id="compareBar" style="display:none;">
+          <span id="compareCount">0</span> selected for comparison
+          <button class="btn btn-small" id="btnCompare">Compare</button>
+          <button class="btn btn-small btn-ghost" id="btnClearCompare">Clear</button>
+        </div>
+        <div class="design-grid" id="designGrid"></div>
+      </section>
+
+      <!-- ============ LIBRARY ALL CATEGORIES ============ -->
+      <section class="view" id="view-libraryAll">
+        <div class="panel">
+          <div class="panel-head"><h3>2D Design Library — all categories</h3></div>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ CUSTOM DESIGNER ============ -->
+      <section class="view" id="view-customizer">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Custom Designer</h3>
+            <select id="customizerRoomSelect"></select>
+          </div>
+          <div class="editor-layout">
+            <div class="editor-sidebar">
+              <div class="editor-section">
+                <h4>Room</h4>
+                <label>Length (<span class="unitLabel">ft</span>) <input type="number" id="edRoomLength" min="4" /></label>
+                <label>Width (<span class="unitLabel">ft</span>) <input type="number" id="edRoomWidth" min="4" /></label>
+                <button class="btn btn-small" id="btnApplyRoomSize">Apply size</button>
+              </div>
+              <div class="editor-section">
+                <h4>Add door / window</h4>
+                <button class="btn btn-small btn-block" data-add="door-single">+ Single Door</button>
+                <button class="btn btn-small btn-block" data-add="door-double">+ Double Door</button>
+                <button class="btn btn-small btn-block" data-add="door-sliding">+ Sliding Door</button>
+                <button class="btn btn-small btn-block" data-add="window-small">+ Small Window</button>
+                <button class="btn btn-small btn-block" data-add="window-large">+ Large Window</button>
+                <button class="btn btn-small btn-block" data-add="window-vent">+ Ventilation Window</button>
+              </div>
+              <div class="editor-section">
+                <h4>Add furniture</h4>
+                <div class="furniture-palette" id="furniturePalette"></div>
+              </div>
+              <div class="editor-section">
+                <h4>Selected item</h4>
+                <div id="selectedItemPanel" class="hint">Click an item on the plan to edit it.</div>
+              </div>
+            </div>
+            <div class="editor-canvas-wrap">
+              <div id="editorCanvas" class="editor-canvas"></div>
+              <div class="editor-toolbar-bottom">
+                <button class="btn btn-small" id="btnRotateSelected">⟳ Rotate</button>
+                <button class="btn btn-small btn-danger" id="btnDeleteSelected">Delete</button>
+                <button class="btn btn-small btn-ghost" id="btnResetRoom">Reset</button>
+                <span id="validationMsg" class="validation-msg"></span>
+                <button class="btn" id="btnSaveCustomRoom">Save room to project →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COMPLETE FLOOR PLAN ============ -->
+      <section class="view" id="view-floorplan">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Complete house floor plan</h3>
+            <span class="badge-live" id="planOptionBadge"></span>
+          </div>
+          <div class="plan-options" id="planOptions"></div>
+          <div id="completeFloorPlanBody"></div>
+          <div class="panel-head" style="margin-top:28px;"><h3>Room schedule</h3></div>
+          <div id="roomScheduleWrap"></div>
+        </div>
+      </section>
+
+      <!-- ============ SAVED DESIGNS ============ -->
+      <section class="view" id="view-saved">
+        <div class="panel">
+          <div class="panel-head"><h3>Saved projects</h3></div>
+          <div id="savedProjectsGrid" class="saved-grid"></div>
+        </div>
+      </section>
+
+      <!-- ============ EXPORT ============ -->
+      <section class="view" id="view-export">
+        <div class="panel">
+          <div class="panel-head"><h3>Export project</h3></div>
+          <div class="notice-box">
+            This floor plan is a preliminary conceptual design generated from user-provided dimensions and preferences. Structural safety, building codes, setbacks, FAR, fire safety, electrical, plumbing, soil conditions, and local approval requirements must be verified by qualified professionals before construction.
+          </div>
+          <div class="export-actions">
+            <button class="btn" id="btnExportPdf">⬇ Download PDF</button>
+            <button class="btn btn-ghost" id="btnExportPng">⬇ Download PNG</button>
+            <button class="btn btn-ghost" id="btnPrint">🖶 Print Floor Plan</button>
+            <button class="btn btn-ghost" id="btnSaveProject">💾 Save Project</button>
+          </div>
+          <div id="exportPreview"></div>
+        </div>
+      </section>
+
+      <!-- ============ AI ASSISTANT ============ -->
+      <section class="view" id="view-assistant">
+        <div class="panel assistant-panel">
+          <div class="panel-head"><h3>AI Design Assistant</h3><span class="badge-live">rule-based, on-device</span></div>
+          <div class="chat-window" id="chatWindow"></div>
+          <form class="chat-input-row" id="chatForm">
+            <input type="text" id="chatInput" placeholder="e.g. Give me a modern layout, make the kitchen bigger, I need more privacy…" autocomplete="off" />
+            <button class="btn" type="submit">Send</button>
+          </form>
+          <div class="chat-suggestions">
+            <button type="button">Which living room is best?</button>
+            <button type="button">Give me a space-saving design</button>
+            <button type="button">Add another bedroom</button>
+            <button type="button">I need more privacy</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" id="view-settings">
+        <div class="panel">
+          <div class="panel-head"><h3>Design settings</h3></div>
+          <form class="form-grid" id="settingsForm">
+            <label>Minimum Room Size — Length (ft) <input type="number" id="setMinLen" step="0.5" /></label>
+            <label>Minimum Room Size — Width (ft) <input type="number" id="setMinWid" step="0.5" /></label>
+            <label>Default Wall Thickness (in) <input type="number" id="setWall" step="0.5" /></label>
+            <label>Door Width (ft) <input type="number" id="setDoor" step="0.25" /></label>
+            <label>Window Width (ft) <input type="number" id="setWindow" step="0.25" /></label>
+            <label>Front Setback (ft) <input type="number" id="setFront" step="0.5" /></label>
+            <label>Rear Setback (ft) <input type="number" id="setRear" step="0.5" /></label>
+            <label>Left Setback (ft) <input type="number" id="setLeft" step="0.5" /></label>
+            <label>Right Setback (ft) <input type="number" id="setRight" step="0.5" /></label>
+            <label>Furniture Scale (%) <input type="number" id="setFurnScale" step="5" /></label>
+            <label>Floor Height (ft) <input type="number" id="setFloorHeight" step="0.5" /></label>
+          </form>
+          <button class="btn" id="btnSaveSettings">Save settings</button>
+          <span id="settingsSavedMsg" class="hint" style="margin-left:12px;"></span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- ===================== PREVIEW MODAL ===================== -->
+<div class="modal-backdrop" id="previewModal">
+  <div class="modal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ===================== COMPARE MODAL ===================== -->
+<div class="modal-backdrop" id="compareModal">
+  <div class="modal modal-wide">
+    <button class="modal-close" id="compareModalClose">✕</button>
+    <div class="modal-body" id="compareModalBody"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
